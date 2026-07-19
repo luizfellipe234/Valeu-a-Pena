@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vale a Pena</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+
+body{
+
+font-family:'Poppins',Arial,sans-serif;
+
+background:#efdff5;
+
+}
+
+
+
+
+
+/* NAVBAR */
+
+
+nav{
+
+width:100%;
+
+height:70px;
+
+background:#ff4fb8;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 25px;
+
+box-shadow:0 5px 15px #0003;
+
+}
+
+
+
+.logo{
+
+font-family:'Anton';
+
+font-size:40px;
+
+color:white;
+
+letter-spacing:2px;
+
+}
+
+
+
+.acoes{
+
+display:flex;
+
+align-items:center;
+
+}
+
+
+
+.search{
+
+width:300px;
+
+height:42px;
+
+background:white;
+
+border-radius:30px;
+
+display:flex;
+
+align-items:center;
+
+padding:0 15px;
+
+}
+
+
+
+.search i{
+
+color:#ff4fb8;
+
+}
+
+
+
+.search input{
+
+border:none;
+
+outline:none;
+
+width:100%;
+
+margin-left:10px;
+
+font-size:15px;
+
+}
+
+
+
+
+
+
+
+/* CATEGORIAS */
+
+
+.categorias{
+
+padding:25px;
+
+display:flex;
+
+gap:10px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+.categorias button{
+
+background:#ff69c8;
+
+color:white;
+
+border:none;
+
+padding:10px 20px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+
+
+.categorias button:hover{
+
+background:#ff4fb8;
+
+}
+
+
+
+
+
+
+
+/* PRODUTOS */
+
+
+.container{
+
+padding:25px;
+
+display:flex;
+
+gap:25px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+
+.card{
+
+width:260px;
+
+background:#ff69c8;
+
+border-radius:20px 20px 45px 45px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px #0003;
+
+transition:.3s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+
+
+.card img{
+
+width:100%;
+
+height:230px;
+
+object-fit:cover;
+
+background:white;
+
+}
+
+
+
+.info{
+
+padding:15px;
+
+text-align:center;
+
+}
+
+
+
+.selo{
+
+background:#98ff48;
+
+color:#222;
+
+display:inline-block;
+
+padding:5px 12px;
+
+border-radius:20px;
+
+font-size:12px;
+
+font-weight:bold;
+
+}
+
+
+
+.categoria-produto{
+
+background:white;
+
+color:#ff4fb8;
+
+display:inline-block;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+font-size:12px;
+
+margin-top:8px;
+
+font-weight:bold;
+
+}
+
+
+
+.nome{
+
+font-family:'Anton';
+
+font-size:30px;
+
+color:white;
+
+margin-top:10px;
+
+}
+
+
+.estrelas{
+
+font-size:22px;
+
+margin:10px;
+
+}
+
+
+
+.preco-antigo{
+
+color:#eee;
+
+text-decoration:line-through;
+
+font-size:14px;
+
+}
+
+
+
+.preco{
+
+color:#98ff48;
+
+font-size:25px;
+
+font-weight:bold;
+
+}
+
+
+
+.desconto{
+
+background:#98ff48;
+
+color:#222;
+
+display:inline-block;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+font-size:12px;
+
+font-weight:bold;
+
+}
+
+
+
+.desc{
+
+color:white;
+
+font-size:14px;
+
+margin:10px;
+
+}
+
+
+
+button{
+
+background:#f3b9ff;
+
+color:white;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+
+
+button:hover{
+
+background:white;
+
+color:#ff4fb8;
+
+}
+
+
+
+
+
+/* ADMIN */
+
+
+.admin-btn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:50px;
+
+height:50px;
+
+background:#ff4fb8;
+
+color:white;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:22px;
+
+cursor:pointer;
+
+box-shadow:0 5px 15px #0005;
+
+}
+
+
+
+#login{
+
+display:none;
+
+position:fixed;
+
+right:20px;
+
+bottom:85px;
+
+width:280px;
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px #0005;
+
+}
+
+
+
+#login input{
+
+width:100%;
+
+padding:10px;
+
+margin:10px 0;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+}
+
+
+
+.admin{
+
+display:none;
+
+margin:25px;
+
+padding:25px;
+
+background:white;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px #0003;
+
+}
+
+
+
+.admin input,
+.admin select{
+
+width:100%;
+
+padding:10px;
+
+margin:8px 0;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+}
+
+
+
+
+
+/* CELULAR */
+
+
+@media(max-width:600px){
+
+
+nav{
+
+height:auto;
+
+flex-direction:column;
+
+gap:15px;
+
+padding:15px;
+
+}
+
+
+
+.logo{
+
+font-size:32px;
+
+}
+
+
+
+.search{
+
+width:100%;
+
+}
+
+
+
+.acoes{
+
+width:100%;
+
+}
+
+
+
+.container{
+
+justify-content:center;
+
+padding:15px;
+
+}
+
+
+
+.card{
+
+width:95%;
+
+max-width:350px;
+
+}
+
+
+
+.categorias{
+
+overflow-x:auto;
+
+flex-wrap:nowrap;
+
+}
+
+
+
+.categorias button{
+
+white-space:nowrap;
+
+}
+
+
+
+#login{
+
+left:10px;
+
+right:10px;
+
+width:auto;
+
+}
+
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<nav>
+
+
+<div class="logo">
+
+ Vale a Pena
+
+</div>
+
+
+
+<div class="acoes">
+
+
+<div class="search">
+
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+
+<input id="pesquisa" placeholder="Pesquisar produto...">
+
+
+</div>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+<div class="categorias">
+
+
+<button onclick="filtrar('Todos')">
+
+Todos
+
+</button>
+
+
+<button onclick="filtrar('Gamer')">
+
+ Gamer
+
+</button>
+
+
+<button onclick="filtrar('Celular')">
+
+ Celular
+
+</button>
+
+
+<button onclick="filtrar('Informatica')">
+
+ Informática
+
+</button>
+
+
+<button onclick="filtrar('Casa')">
+
+ Casa
+
+</button>
+
+
+<button onclick="filtrar('Moda')">
+
+ Moda
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="container" id="produtos">
+
+
+</div>
+
+
+
+
+<!-- BOTÃO ADMIN -->
+
+
+<div class="admin-btn" onclick="abrirLogin()">
+
+⚙️
+
+</div>
+
+
+
+
+
+<!-- LOGIN -->
+
+
+<div id="login">
+
+
+<h3>
+
+🔒 Admin
+
+</h3>
+
+
+<input id="senha" type="password" placeholder="Senha">
+
+
+<button onclick="entrar()">
+
+ENTRAR
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- PAINEL ADMIN -->
+
+
+<div class="admin" id="admin">
+
+
+<h2>
+
+Adicionar Produto
+
+</h2>
+
+
+
+<input id="nome" placeholder="Nome do produto">
+
+
+<input id="foto" placeholder="Link da foto">
+
+
+<input id="precoAntigo" placeholder="Preço antigo">
+
+
+<input id="preco" placeholder="Preço atual">
+
+
+<input id="desconto" placeholder="Desconto (ex: 50% OFF)">
+
+
+
+
+
+<select id="categoria">
+
+
+<option value="Gamer">
+
+ Gamer
+
+</option>
+
+
+<option value="Celular">
+
+ Celular
+
+</option>
+
+
+<option value="Informatica">
+
+💻 Informática
+
+</option>
+
+
+<option value="Casa">
+
+🏠 Casa
+
+</option>
+
+
+<option value="Moda">
+
+👕 Moda
+
+</option>
+
+
+</select>
+
+
+
+
+
+<input id="descricao" placeholder="Descrição">
+
+
+
+<input id="link" placeholder="Link Shopee">
+
+
+
+
+
+<select id="estrelas">
+
+
+<option value="5">
+
+⭐⭐⭐⭐⭐
+
+</option>
+
+
+<option value="4">
+
+⭐⭐⭐⭐
+
+</option>
+
+
+<option value="3">
+
+⭐⭐⭐
+
+</option>
+
+
+<option value="2">
+
+⭐⭐
+
+</option>
+
+
+<option value="1">
+
+⭐
+
+</option>
+
+
+</select>
+
+
+
+
+<button onclick="adicionar()">
+
+➕ ADICIONAR PRODUTO
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+const senhaCorreta="luizfellipe";
+
+
+let categoriaAtual="Todos";
+
+
+
+let produtos=JSON.parse(localStorage.getItem("produtos")) || [
+
+
+{
+
+nome:"KIT GAMER COMPLETO",
+
+foto:"https://down-br.img.susercontent.com/file/sg-11134201-823qw-mpa3vjdva60w9a@resize_w450_nl.webp",
+
+precoAntigo:"R$ 299,90",
+
+preco:"R$ 149,90",
+
+desconto:"50% OFF",
+
+categoria:"Gamer",
+
+descricao:"Teclado, mouse e acessórios gamer.",
+
+link:"https://s.shopee.com.br/1qaXmWe5fF",
+
+estrelas:5
+
+}
+
+
+];
+
+
+
+
+
+
+
+
+function mostrarProdutos(){
+
+
+let area=document.getElementById("produtos");
+
+
+area.innerHTML="";
+
+
+
+produtos.forEach((produto,index)=>{
+
+
+
+if(categoriaAtual!="Todos" && produto.categoria!=categoriaAtual){
+
+return;
+
+}
+
+
+
+area.innerHTML+=`
+
+
+<div class="card">
+
+
+<img src="${produto.foto}">
+
+
+
+<div class="info">
+
+
+<div class="selo">
+
+🔥 VALE A PENA
+
+</div>
+
+
+
+<div class="categoria-produto">
+
+${produto.categoria}
+
+</div>
+
+
+
+<div class="nome">
+
+${produto.nome}
+
+</div>
+
+
+
+<div class="estrelas">
+
+${"⭐".repeat(produto.estrelas)}
+
+</div>
+
+
+
+<div class="preco-antigo">
+
+${produto.precoAntigo}
+
+</div>
+
+
+
+<div class="preco">
+
+${produto.preco}
+
+</div>
+
+
+
+<div class="desconto">
+
+${produto.desconto}
+
+</div>
+
+
+
+<div class="desc">
+
+${produto.descricao}
+
+</div>
+
+
+
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">
+
+    <a href="${produto.link}" target="_blank" style="text-decoration:none;">
+        <button style="width:100%;">
+            VER PRODUTO
+        </button>
+    </a>
+
+    ${document.getElementById("admin").style.display=="block" ? `
+        <button onclick="remover(${index})" style="width:100%;">
+            🗑 REMOVER
+        </button>
+    ` : ""}
+
+</div>
+
+
+</div>
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+function filtrar(categoria){
+
+
+categoriaAtual=categoria;
+
+
+mostrarProdutos();
+
+
+}
+
+
+
+
+
+
+function abrirLogin(){
+
+
+let login=document.getElementById("login");
+
+
+login.style.display=
+
+login.style.display=="block" ? "none" : "block";
+
+
+}
+
+
+
+
+
+
+
+function entrar(){
+
+let senha=document.getElementById("senha").value;
+
+if(senha==senhaCorreta){
+
+document.getElementById("admin").style.display="block";
+
+document.getElementById("login").style.display="none";
+
+mostrarProdutos(); // ADICIONE ESTA LINHA
+
+alert("Admin liberado!");
+
+}else{
+
+alert("Senha errada!");
+
+}
+
+}
+
+
+
+
+
+function adicionar(){
+
+
+let produto={
+
+
+nome:document.getElementById("nome").value,
+
+
+foto:document.getElementById("foto").value,
+
+
+precoAntigo:document.getElementById("precoAntigo").value,
+
+
+preco:document.getElementById("preco").value,
+
+
+desconto:document.getElementById("desconto").value,
+
+
+categoria:document.getElementById("categoria").value,
+
+
+descricao:document.getElementById("descricao").value,
+
+
+link:document.getElementById("link").value,
+
+
+estrelas:Number(document.getElementById("estrelas").value)
+
+
+};
+
+
+
+
+
+if(produto.nome=="" || produto.foto==""){
+
+
+alert("Coloque nome e foto!");
+
+return;
+
+
+}
+
+
+
+
+
+produtos.push(produto);
+
+
+salvar();
+
+
+
+mostrarProdutos();
+
+
+
+limparCampos();
+
+
+
+alert("Produto adicionado!");
+
+
+
+}
+
+
+
+
+
+
+
+
+function salvar(){
+
+
+localStorage.setItem(
+
+"produtos",
+
+JSON.stringify(produtos)
+
+);
+
+
+}
+
+
+
+
+
+
+
+
+function remover(index){
+
+
+if(confirm("Remover produto?")){
+
+
+produtos.splice(index,1);
+
+
+salvar();
+
+
+mostrarProdutos();
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+// PESQUISA
+
+
+document.getElementById("pesquisa").addEventListener("input",function(){
+
+
+
+let texto=this.value.toLowerCase();
+
+
+
+document.querySelectorAll(".card").forEach(card=>{
+
+
+
+let nome=card.querySelector(".nome").innerText.toLowerCase();
+
+
+
+if(nome.includes(texto)){
+
+
+card.style.display="block";
+
+
+}else{
+
+
+card.style.display="none";
+
+
+}
+
+
+
+});
+
+
+});
+
+
+
+
+
+
+
+
+function limparCampos(){
+
+
+document.getElementById("nome").value="";
+
+document.getElementById("foto").value="";
+
+document.getElementById("precoAntigo").value="";
+
+document.getElementById("preco").value="";
+
+document.getElementById("desconto").value="";
+
+document.getElementById("descricao").value="";
+
+document.getElementById("link").value="";
+
+
+}
+
+
+
+
+
+
+
+mostrarProdutos();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
